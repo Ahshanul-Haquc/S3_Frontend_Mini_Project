@@ -1,5 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
-import { eventApi } from '../../store/api/eventApi';
+import { eventApi } from './api/eventApi';
 import authReducer from './slices/authSlice';
 import uiReducer from './slices/uiSlice';
 
