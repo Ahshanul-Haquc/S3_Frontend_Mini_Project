@@ -5,14 +5,7 @@ Works with the Section 2 backend (event-tracker API).
 
 ## Run
 
-1. Start the backend (port 3000): `npm run dev` inside the backend project.
-2. In this project:
-   ```bash
-   npm install
-   cp .env.local.example .env.local   # BACKEND_URL=http://localhost:3000
-   npm run dev                        # http://localhost:3001
-   ```
-3. Create an admin in the backend with `npm run seed:admin`, then log in here.
+`docker compose up -d --build`
 
 ## Pages
 
