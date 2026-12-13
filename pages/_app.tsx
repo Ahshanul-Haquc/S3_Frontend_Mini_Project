@@ -6,7 +6,7 @@ import { Layout } from '@/components/Layout/Layout';
 import { store } from '@/store';
 import '@/styles/globals.css';
 
-// _app.tsx wraps EVERY page: global CSS, Redux Provider and the shared layout live here.
+
 export default function App({ Component, pageProps }: AppProps) {
   return (
     <Provider store={store}>

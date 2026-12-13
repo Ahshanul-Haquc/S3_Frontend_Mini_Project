@@ -4,9 +4,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { getErrorMessage } from '@/lib/errors';
-import { useLoginMutation, useRegisterMutation } from '@/store/api/eventApi';
-import { useAppDispatch } from '@/store/hooks';
 import { setCredentials } from '@/store/slices/authSlice';
+import { useAppDispatch } from '@/store/hooks';
+import { useLoginMutation, useRegisterMutation } from '@/store/api/eventApi';
 
 interface AuthFormProps {
   mode: 'login' | 'register';

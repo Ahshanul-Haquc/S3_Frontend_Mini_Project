@@ -1,12 +1,8 @@
 import { useEffect, type ComponentType } from 'react';
 import { useRouter } from 'next/router';
-import { useAppSelector } from '@/store/hooks';
 import { defaultRouteFor, getSafeRedirect } from '@/lib/redirect';
+import { useAppSelector } from '@/store/hooks';
 
-/**
- * Opposite of withAccessPermission: for pages like /login that logged-in users should not see.
- * It is also the single place that redirects after a successful login.
- */
 export function withGuestOnly<P extends object>(WrappedComponent: ComponentType<P>) {
   function GuestOnly(props: P) {
     const router = useRouter();

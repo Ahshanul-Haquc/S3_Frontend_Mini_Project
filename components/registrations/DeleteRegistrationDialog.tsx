@@ -10,9 +10,9 @@ import {
 } from '@/components/ui/dialog';
 import { getErrorMessage } from '@/lib/errors';
 import type { Registration } from '@/lib/types';
-import { useDeleteRegistrationMutation } from '@/store/api/eventApi';
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { closeModal } from '@/store/slices/uiSlice';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { useDeleteRegistrationMutation } from '@/store/api/eventApi';
 
 export function DeleteRegistrationDialog({ registrations }: { registrations: Registration[] }) {
   const dispatch = useAppDispatch();

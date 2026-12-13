@@ -4,7 +4,6 @@ import type { Category } from '@/lib/types';
 export type CategoryFilter = Category | 'all';
 export type ModalMode = 'create' | 'edit' | 'delete';
 
-// Local UI state only. Server data (the registrations list) lives in RTK Query's cache, not here.
 export interface UiState {
   categoryFilter: CategoryFilter;
   search: string;

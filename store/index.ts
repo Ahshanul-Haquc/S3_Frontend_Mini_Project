@@ -9,7 +9,6 @@ export const store = configureStore({
     auth: authReducer,
     ui: uiReducer,
   },
-  // RTK Query needs its middleware for caching, invalidation and polling
   middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(eventApi.middleware),
 });
 

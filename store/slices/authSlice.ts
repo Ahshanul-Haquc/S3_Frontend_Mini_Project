@@ -4,8 +4,6 @@ import type { AuthResult, User } from '@/lib/types';
 export interface AuthState {
   token: string | null;
   user: User | null;
-  // false until we have tried to read localStorage in the browser.
-  // Guards (HOC) must wait for this, otherwise they would redirect before we know who the user is.
   hydrated: boolean;
 }
 

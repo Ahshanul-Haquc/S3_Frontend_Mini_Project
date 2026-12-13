@@ -1,7 +1,7 @@
 import { useEffect, type ComponentType } from 'react';
 import { useRouter } from 'next/router';
-import { useAppSelector } from '@/store/hooks';
 import type { Role } from '@/lib/types';
+import { useAppSelector } from '@/store/hooks';
 
 function Message({ title, text }: { title: string; text: string }) {
   return (
@@ -12,12 +12,6 @@ function Message({ title, text }: { title: string; text: string }) {
   );
 }
 
-/**
- * HOC (Higher-Order Component): a function that takes a component and returns a new
- * component with extra behaviour. Here the extra behaviour is a permission check.
- *
- *   export default withAccessPermission(MyPage, ['admin']);
- */
 export function withAccessPermission<P extends object>(
   WrappedComponent: ComponentType<P>,
   allowedRoles: readonly Role[],

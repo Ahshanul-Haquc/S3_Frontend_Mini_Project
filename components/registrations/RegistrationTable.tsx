@@ -12,8 +12,8 @@ import {
 } from '@/components/ui/table';
 import { formatDate, formatTaka } from '@/lib/format';
 import type { Registration } from '@/lib/types';
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { openDeleteModal, openEditModal, selectRow } from '@/store/slices/uiSlice';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
 
 interface RegistrationTableProps {
   registrations: Registration[];

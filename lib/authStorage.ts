@@ -11,7 +11,6 @@ const isStoredAuth = (value: unknown): value is AuthResult =>
   typeof value.user === 'object' &&
   value.user !== null;
 
-// localStorage only exists in the browser, so these must only run inside useEffect.
 export function loadStoredAuth(): AuthResult | null {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);

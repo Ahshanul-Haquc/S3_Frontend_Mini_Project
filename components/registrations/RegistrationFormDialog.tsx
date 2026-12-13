@@ -14,12 +14,9 @@ import { CATEGORIES, CATEGORY_FEE } from '@/lib/constants';
 import { getErrorMessage } from '@/lib/errors';
 import { formatTaka } from '@/lib/format';
 import type { Category, Registration, RegistrationInput } from '@/lib/types';
-import {
-  useCreateRegistrationMutation,
-  useUpdateRegistrationMutation,
-} from '@/store/api/eventApi';
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { closeModal } from '@/store/slices/uiSlice';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { useCreateRegistrationMutation, useUpdateRegistrationMutation } from '@/store/api/eventApi';
 
 const today = (): string => new Date().toISOString().slice(0, 10);
 
@@ -56,8 +53,6 @@ export function RegistrationFormDialog({ registrations }: { registrations: Regis
   const [updateRegistration, { isLoading: updating }] = useUpdateRegistrationMutation();
   const isSaving = creating || updating;
 
-  // Reset the form each time the dialog opens (or switches to another row).
-  // We depend on editing?.id, not editing, so a background refetch does not wipe what you typed.
   const editingId = editing?.id;
   useEffect(() => {
     if (open) {
