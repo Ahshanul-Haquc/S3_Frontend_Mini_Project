@@ -15,12 +15,11 @@ import type {
   Registration,
   RegistrationInput,
 } from '@/lib/types';
-import { logout, type AuthState } from '../../S3_Frontend_Mini_Project/store/slices/authSlice';
+import { logout, type AuthState } from '../slices/authSlice';
 
 const rawBaseQuery = fetchBaseQuery({
-  baseUrl: '/api', // Next.js rewrites this to the Express backend (see next.config.js)
+  baseUrl: '/api', 
   prepareHeaders: (headers, { getState }) => {
-    // Attach the JWT to every request if we have one
     const { token } = (getState() as { auth: AuthState }).auth;
     if (token) {
       headers.set('authorization', `Bearer ${token}`);
@@ -29,7 +28,6 @@ const rawBaseQuery = fetchBaseQuery({
   },
 });
 
-// If the backend says 401 while we hold a token, the token is expired/invalid, so log out.
 const baseQueryWithAuth: BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError> = async (
   args,
   api,
@@ -50,7 +48,6 @@ export const eventApi = createApi({
   baseQuery: baseQueryWithAuth,
   tagTypes: ['Registration'],
   endpoints: (builder) => ({
-    // ---------- Auth ----------
     login: builder.mutation<AuthResult, LoginInput>({
       query: (body) => ({ url: '/auth/login', method: 'POST', body }),
       transformResponse: (response: ApiSuccess<AuthResult>) => response.data,
@@ -60,8 +57,6 @@ export const eventApi = createApi({
       transformResponse: (response: ApiSuccess<AuthResult>) => response.data,
     }),
 
-    // ---------- Registrations ----------
-    // The argument is the category filter (undefined = all). It becomes part of the cache key.
     getRegistrations: builder.query<Registration[], Category | undefined>({
       query: (category) => ({
         url: '/registrations',
