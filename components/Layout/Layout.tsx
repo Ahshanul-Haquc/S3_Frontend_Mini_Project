@@ -29,9 +29,9 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-[#eeefef]">
       <header className="border-b bg-[#A6C8E2]">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
           <div className="flex items-center gap-6">
-            <Link href="/" className="text-lg font-bold">
+            <Link href="/" className="text-xl font-black text-[#004c87]">
               Event Tracker
             </Link>
             <nav className="flex items-center gap-4">
@@ -44,7 +44,7 @@ export function Layout({ children }: { children: ReactNode }) {
             {user ? (
               <>
                 <span className="hidden text-sm sm:inline">{user.name}</span>
-                <Badge variant="secondary">{user.role}</Badge>
+                {/* <Badge variant="secondary">{user.role}</Badge> */}
                 <Button variant="outline" size="sm" onClick={() => dispatch(logout())}>
                   Log out
                 </Button>
@@ -63,7 +63,7 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
+      <main className="mx-auto max-w-7xl px-4 py-8">{children}</main>
     </div>
   );
 }
