@@ -5,15 +5,13 @@ services:
     build:
       context: .
       args:
-        # Baked into the build (see Dockerfile). "backend" is the container name on the shared network.
-        BACKEND_URL: ${BACKEND_URL:-http://backend:3000}
+        BACKEND_URL: ${BACKEND_URL:-http://backend:3002}
     restart: unless-stopped
     ports:
-      - "3001:3001" # open http://localhost:3001 in your browser
+      - "3001:3001" 
     networks:
       - event-tracker-net
 
 networks:
-  # Same shared network the backend joined. Create once: docker network create event-tracker-net
   event-tracker-net:
     external: true
