@@ -1,7 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { eventApi } from '../../store/api/eventApi';
-import authReducer from '../../store/slices/authSlice';
-import uiReducer from '../../store/slices/uiSlice';
+import authReducer from './slices/authSlice';
+import uiReducer from './slices/uiSlice';
 
 export const store = configureStore({
   reducer: {
